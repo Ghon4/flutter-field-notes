@@ -1,0 +1,15 @@
+name: failure
+description: One failure model for HTTP, database and platform errors, with a sentence a user can read and a hint for the log.
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ">=4.0.0 <7.0.0"
