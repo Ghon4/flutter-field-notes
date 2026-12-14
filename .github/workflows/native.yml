@@ -1,0 +1,59 @@
+name: native
+
+# Only fires when a native module changes. The proof job stays cheap and stays
+# green on its own; this one compiles Kotlin, which needs the Android SDK and a
+# JDK, and takes minutes rather than seconds.
+on:
+  push:
+    paths:
+      - 'modules/native_channel/**'
+      - 'modules/native_java/**'
+      - '.github/workflows/native.yml'
+  pull_request:
+    paths:
+      - 'modules/native_channel/**'
+      - 'modules/native_java/**'
+      - '.github/workflows/native.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Build every module that has an Android side
+        run: |
+          set -euo pipefail
+          modules=$(find modules -mindepth 2 -maxdepth 2 -type d -name android -printf '%h\n' | sort)
+          if [ -z "$modules" ]; then
+            echo "No module has an android/ directory yet."
+            exit 0
+          fi
+          for module in $modules; do
+            echo "::group::$module"
+            (cd "$module" && flutter pub get && flutter build apk --debug)
+            test -f "$module/build/app/outputs/flutter-apk/app-debug.apk"
+            echo "built $module"
+            echo "::endgroup::"
+          done
+
+      - name: The Kotlin that was compiled is in the APK
+        run: |
+          set -euo pipefail
+          for module in $(find modules -mindepth 2 -maxdepth 2 -type d -name android -printf '%h\n' | sort); do
+            apk="$module/build/app/outputs/flutter-apk/app-debug.apk"
+            echo "checking $apk"
+            unzip -l "$apk" | grep -q 'classes.*\.dex' || { echo "no dex in $apk"; exit 1; }
+          done
