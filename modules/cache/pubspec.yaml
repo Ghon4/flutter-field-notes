@@ -1,0 +1,15 @@
+name: cache
+description: Memory, then disk with a TTL, then the network, and a stale answer instead of an error when the network is gone.
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ">=4.0.0 <7.0.0"

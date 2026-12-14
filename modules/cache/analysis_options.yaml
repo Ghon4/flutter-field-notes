@@ -1,0 +1,15 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    # Flutter 3.50 deprecates package:flutter/material.dart in favour of the
+    # separate material_ui package. Every app in the wild still imports
+    # material.dart, so this stays until that move is worth making here.
+    deprecated_member_use: ignore
+  exclude:
+    - build/**
+
+linter:
+  rules:
+    prefer_final_locals: true
+    unawaited_futures: true

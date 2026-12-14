@@ -11,6 +11,7 @@ CI regenerates this file on every push and fails when the committed copy differs
 | modules/a11y_arabic | 6 | 3 | 16 | clean | clean | yes |
 | modules/ai_seam | 5 | 2 | 13 | clean | clean | yes |
 | modules/auth | 6 | 2 | 10 | clean | clean | yes |
+| modules/cache | 5 | 2 | 12 | clean | clean | yes |
 | modules/native_channel | 4 | 2 | 11 | clean | clean | yes |
 | modules/offline | 7 | 3 | 11 | clean | clean | yes |
 | modules/security | 7 | 4 | 21 | clean | clean | yes |
