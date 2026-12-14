@@ -16,7 +16,7 @@ One module is built. Every other row says not built, because that is what it is.
 
 | Module | The question it answers | State | Evidence |
 | --- | --- | --- | --- |
-| [`modules/state_management`](modules/state_management/README.md) | One feature in BLoC, Riverpod and GetX, one shared suite above them | built | [PROOF.md](PROOF.md) row: 9 dart files, 4 test files, 12 tests, analyze clean, format clean, tests pass |
+| [`modules/state_management`](modules/state_management/README.md) | One feature in BLoC, Riverpod and GetX, one shared suite above them | built | [green run](https://github.com/Ghon4/flutter-field-notes/actions/runs/49305905616), and the [PROOF.md](PROOF.md) row it generated: 9 dart files, 4 test files, 12 tests, analyze clean, format clean, tests pass |
 | `modules/patterns` | Where each pattern earns its place, one file and one test each | not built | none |
 | `modules/failure` | One failure model from HTTP, database and platform errors to a sentence a user can read | not built | none |
 | `modules/wiring` | get_it, providers and plain constructors, and which makes fakes free | not built | none |
