@@ -1,0 +1,16 @@
+name: security
+description: A pinned TLS client that survives a certificate rotation, and the obfuscated release build that keeps its symbols.
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  crypto: ^3.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ">=4.0.0 <7.0.0"

@@ -12,11 +12,11 @@ Every claim in this file has to sit next to the thing that proves it. Nothing he
 
 ## Status
 
-One module is built. Every other row says not built, because that is what it is. The proof table is generated, so it cannot drift from the code without CI going red.
+Two modules are built. Every other row says not built, because that is what it is. The proof table below each row is generated, so it cannot drift from the code without CI going red.
 
 | Module | The question it answers | State | Evidence |
 | --- | --- | --- | --- |
-| [`modules/state_management`](modules/state_management/README.md) | One feature in BLoC, Riverpod and GetX, one shared suite above them | built | [green run](https://github.com/Ghon4/flutter-field-notes/actions/runs/49305905616), and the [PROOF.md](PROOF.md) row it generated: 9 dart files, 4 test files, 12 tests, analyze clean, format clean, tests pass |
+| [`modules/state_management`](modules/state_management/README.md) | One feature in BLoC, Riverpod and GetX, one shared suite above them | built | [PROOF.md](PROOF.md) row: 9 dart files, 4 test files, 12 tests, analyze clean, format clean, tests pass |
 | `modules/patterns` | Where each pattern earns its place, one file and one test each | not built | none |
 | `modules/failure` | One failure model from HTTP, database and platform errors to a sentence a user can read | not built | none |
 | `modules/wiring` | get_it, providers and plain constructors, and which makes fakes free | not built | none |
@@ -29,7 +29,7 @@ One module is built. Every other row says not built, because that is what it is.
 | `modules/native_channel` | A Kotlin platform channel behind a typed Dart API, with a mocked handler | not built | none |
 | `modules/native_java` | One Java Android module doing a job Flutter does badly | not built | none |
 | `modules/a11y_arabic` | RTL mirroring and Arabic numeral folding, asserted in a widget test | not built | none |
-| `modules/security` | Certificate pinning and obfuscation, and the failure mode each one handles | not built | none |
+| [`modules/security`](modules/security/README.md) | Certificate pinning and obfuscation, and the failure mode each one handles | built | [PROOF.md](PROOF.md) row: 7 dart files, 4 test files, 21 tests, analyze clean, format clean, tests pass |
 | `modules/ai_seam` | A typed client against a real API, including its refusal case | not built | none |
 
 When a row is built, its Evidence cell gets three things: the CI run that went green on it, the row in `PROOF.md` with the measured counts, and the module README that explains the decision.
@@ -47,7 +47,7 @@ See [RULES.md](RULES.md). Short version: analyzer clean, format clean, tests gre
 
 ## How to run it
 
-One module so far. From `modules/state_management`: `flutter pub get`, `flutter test`, `flutter run`. At the repository root, `bash tool/proof.sh --check` regenerates the proof table and tells you whether this commit still matches it.
+Each module runs on its own: `cd modules/security && flutter test`, or `cd modules/state_management && flutter test`. `bash tool/proof.sh --check` regenerates the proof table and tells you whether this commit still matches it.
 
 ## Not here
 
