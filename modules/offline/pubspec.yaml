@@ -1,0 +1,15 @@
+name: offline
+description: An outbox that survives a server dying mid-flight, with an idempotency key that makes the retry safe.
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ">=4.0.0 <7.0.0"
