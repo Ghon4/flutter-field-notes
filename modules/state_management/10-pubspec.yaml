@@ -1,0 +1,19 @@
+name: state_management
+description: One rates feature in BLoC, Riverpod and GetX, with one shared test suite above the three.
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_bloc: ">=8.1.0 <10.0.0"
+  flutter_riverpod: ">=2.5.0 <4.0.0"
+  get: ">=4.6.6 <5.0.0"
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  bloc_test: ">=9.1.0 <11.0.0"
+  flutter_lints: ">=4.0.0 <7.0.0"
