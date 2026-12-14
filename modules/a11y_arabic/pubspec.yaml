@@ -1,0 +1,17 @@
+name: a11y_arabic
+description: Arabic-Indic digits folded at the edge of the app, and a layout that mirrors because the direction says so.
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ">=4.0.0 <7.0.0"

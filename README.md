@@ -12,7 +12,7 @@ Every claim in this file has to sit next to the thing that proves it. Nothing he
 
 ## Status
 
-Two modules are built. Every other row says not built, because that is what it is. The proof table below each row is generated, so it cannot drift from the code without CI going red.
+Three modules are built. Every other row says not built, because that is what it is. The proof table below each row is generated, so it cannot drift from the code without CI going red.
 
 | Module | The question it answers | State | Evidence |
 | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ Two modules are built. Every other row says not built, because that is what it i
 | `modules/lifecycle` | Background sync, a notification that routes, a cold start deep link | not built | none |
 | `modules/native_channel` | A Kotlin platform channel behind a typed Dart API, with a mocked handler | not built | none |
 | `modules/native_java` | One Java Android module doing a job Flutter does badly | not built | none |
-| `modules/a11y_arabic` | RTL mirroring and Arabic numeral folding, asserted in a widget test | not built | none |
+| [`modules/a11y_arabic`](modules/a11y_arabic/README.md) | RTL mirroring and Arabic numeral folding, asserted in a widget test | built | [PROOF.md](PROOF.md) row: 6 dart files, 3 test files, 16 tests, analyze clean, format clean, tests pass |
 | [`modules/security`](modules/security/README.md) | Certificate pinning and obfuscation, and the failure mode each one handles | built | [PROOF.md](PROOF.md) row: 7 dart files, 4 test files, 21 tests, analyze clean, format clean, tests pass |
 | `modules/ai_seam` | A typed client against a real API, including its refusal case | not built | none |
 
@@ -47,7 +47,7 @@ See [RULES.md](RULES.md). Short version: analyzer clean, format clean, tests gre
 
 ## How to run it
 
-Each module runs on its own: `cd modules/security && flutter test`, or `cd modules/state_management && flutter test`. `bash tool/proof.sh --check` regenerates the proof table and tells you whether this commit still matches it.
+Each module runs on its own: `cd modules/a11y_arabic && flutter test`, `cd modules/security && flutter test`, or `cd modules/state_management && flutter test`. `bash tool/proof.sh --check` regenerates the proof table and tells you whether this commit still matches it.
 
 ## Not here
 
