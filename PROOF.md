@@ -12,6 +12,7 @@ CI regenerates this file on every push and fails when the committed copy differs
 | modules/ai_seam | 5 | 2 | 13 | clean | clean | yes |
 | modules/auth | 6 | 2 | 10 | clean | clean | yes |
 | modules/cache | 5 | 2 | 12 | clean | clean | yes |
+| modules/dart_lab | 6 | 2 | 8 | clean | clean | yes |
 | modules/failure | 4 | 2 | 16 | clean | clean | yes |
 | modules/lifecycle | 4 | 3 | 16 | clean | clean | yes |
 | modules/lists | 5 | 2 | 9 | clean | clean | yes |
