@@ -9,6 +9,7 @@ CI regenerates this file on every push and fails when the committed copy differs
 | Module | Dart files | Test files | Tests | Analyze | Format | Tests pass |
 | --- | --- | --- | --- | --- | --- | --- |
 | modules/a11y_arabic | 6 | 3 | 16 | clean | clean | yes |
+| modules/auth | 6 | 2 | 10 | clean | clean | yes |
 | modules/offline | 7 | 3 | 11 | clean | clean | yes |
 | modules/security | 7 | 4 | 21 | clean | clean | yes |
 | modules/state_management | 9 | 4 | 12 | clean | clean | yes |

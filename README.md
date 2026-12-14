@@ -12,7 +12,7 @@ Every claim in this file has to sit next to the thing that proves it. Nothing he
 
 ## Status
 
-Four modules are built. Every other row says not built, because that is what it is. The proof table below each row is generated, so it cannot drift from the code without CI going red.
+Five modules are built. Every other row says not built, because that is what it is. The proof table below each row is generated, so it cannot drift from the code without CI going red.
 
 | Module | The question it answers | State | Evidence |
 | --- | --- | --- | --- |
@@ -22,7 +22,7 @@ Four modules are built. Every other row says not built, because that is what it 
 | `modules/wiring` | get_it, providers and plain constructors, and which makes fakes free | not built | none |
 | `modules/dart_lab` | Isolates, streams, sealed classes, records, each with the failure it prevents | not built | none |
 | [`modules/offline`](modules/offline/README.md) | An outbox with idempotency keys against a server that dies mid-flight | built | [PROOF.md](PROOF.md) row: 7 dart files, 3 test files, 11 tests, analyze clean, format clean, tests pass |
-| `modules/auth` | Refresh rotation, single-flight refresh, one retry on 401, logout when refresh fails | not built | none |
+| [`modules/auth`](modules/auth/README.md) | Refresh rotation, single-flight refresh, one retry on 401, logout when refresh fails | built | [PROOF.md](PROOF.md) row: 6 dart files, 2 test files, 10 tests, analyze clean, format clean, tests pass |
 | `modules/cache` | Memory, then disk with a TTL, then network, and refresh on reconnect | not built | none |
 | `modules/lists` | Cursor pagination with the frame timings measured, not claimed | not built | none |
 | `modules/lifecycle` | Background sync, a notification that routes, a cold start deep link | not built | none |
