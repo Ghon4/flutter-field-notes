@@ -12,7 +12,7 @@ Every claim in this file has to sit next to the thing that proves it. Nothing he
 
 ## Status
 
-Eight modules are built. Every other row says not built, because that is what it is. The proof table below each row is generated, so it cannot drift from the code without CI going red.
+Nine modules are built. Every other row says not built, because that is what it is. The proof table below each row is generated, so it cannot drift from the code without CI going red.
 
 | Module | The question it answers | State | Evidence |
 | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Eight modules are built. Every other row says not built, because that is what it
 | [`modules/offline`](modules/offline/README.md) | An outbox with idempotency keys against a server that dies mid-flight | built | [green run](https://github.com/Ghon4/flutter-field-notes/actions/runs/49336940237), and the [PROOF.md](PROOF.md) row it generated: 7 dart files, 3 test files, 11 tests, analyze clean, format clean, tests pass |
 | [`modules/auth`](modules/auth/README.md) | Refresh rotation, single-flight refresh, one retry on 401, logout when refresh fails | built | [green run](https://github.com/Ghon4/flutter-field-notes/actions/runs/49337097276), and the [PROOF.md](PROOF.md) row it generated: 6 dart files, 2 test files, 10 tests, analyze clean, format clean, tests pass |
 | [`modules/cache`](modules/cache/README.md) | Memory, then disk with a TTL, then network, and refresh on reconnect | built | [PROOF.md](PROOF.md) row: 5 dart files, 2 test files, 12 tests, analyze clean, format clean, tests pass |
-| `modules/lists` | Cursor pagination with the frame timings measured, not claimed | not built | none |
+| [`modules/lists`](modules/lists/README.md) | Cursor pagination with the frame timings measured, not claimed | built | [PROOF.md](PROOF.md) row: 5 dart files, 2 test files, 9 tests, analyze clean, format clean, tests pass |
 | `modules/lifecycle` | Background sync, a notification that routes, a cold start deep link | not built | none |
 | [`modules/native_channel`](modules/native_channel/README.md) | A Kotlin platform channel behind a typed Dart API, with a mocked handler | built | [PROOF.md](PROOF.md) row: 4 dart files, 2 test files, 11 tests, analyze clean, format clean, tests pass |
 | `modules/native_java` | One Java Android module doing a job Flutter does badly | not built | none |
@@ -47,7 +47,7 @@ See [RULES.md](RULES.md). Short version: analyzer clean, format clean, tests gre
 
 ## How to run it
 
-Each module runs on its own: `cd modules/a11y_arabic && flutter test`, `cd modules/native_channel && flutter test`, `cd modules/ai_seam && flutter test`, `cd modules/cache && flutter test`, `cd modules/offline && flutter test`, `cd modules/auth && flutter test`, `cd modules/security && flutter test`, or `cd modules/state_management && flutter test`. `bash tool/proof.sh --check` regenerates the proof table and tells you whether this commit still matches it.
+Each module runs on its own: `cd modules/a11y_arabic && flutter test`, `cd modules/native_channel && flutter test`, `cd modules/ai_seam && flutter test`, `cd modules/cache && flutter test`, `cd modules/lists && flutter test`, `cd modules/offline && flutter test`, `cd modules/auth && flutter test`, `cd modules/security && flutter test`, or `cd modules/state_management && flutter test`. `bash tool/proof.sh --check` regenerates the proof table and tells you whether this commit still matches it.
 
 ## Not here
 

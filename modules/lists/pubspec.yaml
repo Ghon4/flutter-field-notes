@@ -1,0 +1,15 @@
+name: lists
+description: Cursor pagination that stops on an empty page, dedupes by id, and counts the rows a page append rebuilds instead of claiming it is fast.
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ">=4.0.0 <7.0.0"
