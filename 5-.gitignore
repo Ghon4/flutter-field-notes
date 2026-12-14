@@ -1,0 +1,32 @@
+# Dart and Flutter
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec.lock
+
+# Android
+*.jks
+*.keystore
+key.properties
+local.properties
+.gradle/
+
+# iOS and macOS
+Pods/
+.symlinks/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+
+# Editors and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Local only
+.env
+*.local
