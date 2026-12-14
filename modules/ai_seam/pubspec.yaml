@@ -1,0 +1,15 @@
+name: ai_seam
+description: A typed client for a chat API, including the case where the model refuses, which is an answer rather than an error.
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ">=4.0.0 <7.0.0"
