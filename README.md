@@ -12,14 +12,14 @@ Every claim in this file has to sit next to the thing that proves it. Nothing he
 
 ## Status
 
-Twelve modules are built. Every other row says not built, because that is what it is. The proof table below each row is generated, so it cannot drift from the code without CI going red.
+Thirteen modules are built. Every other row says not built, because that is what it is. The proof table below each row is generated, so it cannot drift from the code without CI going red.
 
 | Module | The question it answers | State | Evidence |
 | --- | --- | --- | --- |
 | [`modules/state_management`](modules/state_management/README.md) | One feature in BLoC, Riverpod and GetX, one shared suite above them | built | [green run](https://github.com/Ghon4/flutter-field-notes/actions/runs/49305905616), and the [PROOF.md](PROOF.md) row it generated: 9 dart files, 4 test files, 12 tests, analyze clean, format clean, tests pass |
 | [`modules/patterns`](modules/patterns/README.md) | Where each pattern earns its place, one file and one test each | built | [PROOF.md](PROOF.md) row: 6 dart files, 2 test files, 12 tests, analyze clean, format clean, tests pass |
 | [`modules/failure`](modules/failure/README.md) | One failure model from HTTP, database and platform errors to a sentence a user can read | built | [PROOF.md](PROOF.md) row: 4 dart files, 2 test files, 16 tests, analyze clean, format clean, tests pass |
-| `modules/wiring` | get_it, providers and plain constructors, and which makes fakes free | not built | none |
+| [`modules/wiring`](modules/wiring/README.md) | get_it, providers and plain constructors, and which makes fakes free | built | [PROOF.md](PROOF.md) row: 6 dart files, 1 test file, 8 tests, analyze clean, format clean, tests pass |
 | `modules/dart_lab` | Isolates, streams, sealed classes, records, each with the failure it prevents | not built | none |
 | [`modules/offline`](modules/offline/README.md) | An outbox with idempotency keys against a server that dies mid-flight | built | [green run](https://github.com/Ghon4/flutter-field-notes/actions/runs/49336940237), and the [PROOF.md](PROOF.md) row it generated: 7 dart files, 3 test files, 11 tests, analyze clean, format clean, tests pass |
 | [`modules/auth`](modules/auth/README.md) | Refresh rotation, single-flight refresh, one retry on 401, logout when refresh fails | built | [green run](https://github.com/Ghon4/flutter-field-notes/actions/runs/49337097276), and the [PROOF.md](PROOF.md) row it generated: 6 dart files, 2 test files, 10 tests, analyze clean, format clean, tests pass |
@@ -47,7 +47,7 @@ See [RULES.md](RULES.md). Short version: analyzer clean, format clean, tests gre
 
 ## How to run it
 
-Each module runs on its own: `cd modules/a11y_arabic && flutter test`, `cd modules/native_channel && flutter test`, `cd modules/ai_seam && flutter test`, `cd modules/cache && flutter test`, `cd modules/lists && flutter test`, `cd modules/failure && flutter test`, `cd modules/lifecycle && flutter test`, `cd modules/patterns && flutter test`, `cd modules/offline && flutter test`, `cd modules/auth && flutter test`, `cd modules/security && flutter test`, or `cd modules/state_management && flutter test`. `bash tool/proof.sh --check` regenerates the proof table and tells you whether this commit still matches it.
+Each module runs on its own: `cd modules/a11y_arabic && flutter test`, `cd modules/native_channel && flutter test`, `cd modules/ai_seam && flutter test`, `cd modules/cache && flutter test`, `cd modules/lists && flutter test`, `cd modules/failure && flutter test`, `cd modules/lifecycle && flutter test`, `cd modules/patterns && flutter test`, `cd modules/wiring && flutter test`, `cd modules/offline && flutter test`, `cd modules/auth && flutter test`, `cd modules/security && flutter test`, or `cd modules/state_management && flutter test`. `bash tool/proof.sh --check` regenerates the proof table and tells you whether this commit still matches it.
 
 ## Not here
 
