@@ -1,0 +1,48 @@
+name: native
+
+# Only fires when a native module changes. The proof job stays cheap and stays
+# green on its own; this one compiles Kotlin, which needs the Android SDK and a
+# JDK, and takes minutes rather than seconds.
+on:
+  push:
+    paths:
+      - 'modules/native_channel/**'
+      - 'modules/native_java/**'
+      - 'tool/native_build.sh'
+      - '.github/workflows/native.yml'
+  pull_request:
+    paths:
+      - 'modules/native_channel/**'
+      - 'modules/native_java/**'
+      - 'tool/native_build.sh'
+      - '.github/workflows/native.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # The runner image already ships an Android SDK with its licences
+      # accepted. android-actions/setup-android tries to install the legacy
+      # "tools" package, which no longer exists, and fails before the build
+      # starts, so this job uses the SDK that is already there.
+      - name: The Android SDK is on the runner
+        run: |
+          set -euo pipefail
+          echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-unset}"
+          echo "ANDROID_HOME=${ANDROID_HOME:-unset}"
+          test -n "${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}" || { echo "no Android SDK on this runner"; exit 1; }
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Compile every native module
+        run: bash tool/native_build.sh

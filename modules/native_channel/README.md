@@ -69,15 +69,29 @@ turns that into `UNAVAILABLE`, and the Dart side refuses anything outside 0 to
 
 ## What this module does not prove
 
-- **The Kotlin is not compiled in CI.** The workflow has no Android SDK, so
-  `DeviceInfoPlugin.kt` is read, not built. The Dart side is tested against a
-  mocked handler that answers exactly as the Kotlin file says it does. Building
-  it needs `flutter build apk`, an Android SDK and a device or emulator; the
-  module README says so rather than implying a green run covers it.
-- The mocked handler proves the Dart contract, not the Android behaviour:
-  `BatteryManager` and `PowerManager` are not exercised.
-- `currentThermalStatus` needs API 29. The Kotlin side answers `UNAVAILABLE`
-  below that, and nothing here tests the pre-29 path.
+- The Dart contract is proven by tests against a mocked handler; the Android
+  behaviour is not. `BatteryManager` and `PowerManager` are not exercised, so a
+  device that reports something odd is still a device nobody has tried.
+- `currentThermalStatus` needs API 29. The module sets `minSdk = 29`, so a
+  lower floor fails at compile time rather than at runtime, but the pre-29 path
+  is gone rather than handled.
+- The APK is built, not run. No emulator starts in CI, so the screen has never
+  been drawn on a device in this repo's history.
+
+## The Kotlin is compiled
+
+`DeviceInfoPlugin.kt` is not read and taken on trust. A second workflow,
+`.github/workflows/native.yml`, runs only when a native module changes: JDK 17,
+the runner's own Android SDK, then `bash tool/native_build.sh`, which runs
+`flutter build apk --debug` in every module that has an `android/` directory and
+fails if the module has an `android/` folder with no Kotlin or Java in the app
+source set, or if the build produces no APK.
+
+Green run: [native #1](https://github.com/Ghon4/flutter-field-notes/actions/runs/49339130010)
+
+That job is deliberately separate from `proof`. The proof job has no Android SDK
+and no JDK and stays at about a minute and a half for the Dart work; this one
+downloads Gradle and compiles, and only fires when there is Kotlin to compile.
 
 ## How to run it
 
@@ -85,6 +99,7 @@ turns that into `UNAVAILABLE`, and the Dart side refuses anything outside 0 to
 cd modules/native_channel
 flutter pub get
 flutter test          # 11 tests, 4 dart files in lib, 2 test files
+flutter build apk --debug   # compiles the Kotlin; what CI does on every change
 flutter run           # on an Android device or emulator with the Kotlin side
                       # built in; anywhere else it shows NotSupported
 ```
