@@ -8,11 +8,13 @@ on:
     paths:
       - 'modules/native_channel/**'
       - 'modules/native_java/**'
+      - 'tool/native_build.sh'
       - '.github/workflows/native.yml'
   pull_request:
     paths:
       - 'modules/native_channel/**'
       - 'modules/native_java/**'
+      - 'tool/native_build.sh'
       - '.github/workflows/native.yml'
 
 jobs:
@@ -26,34 +28,21 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
+      # The runner image already ships an Android SDK with its licences
+      # accepted. android-actions/setup-android tries to install the legacy
+      # "tools" package, which no longer exists, and fails before the build
+      # starts, so this job uses the SDK that is already there.
+      - name: The Android SDK is on the runner
+        run: |
+          set -euo pipefail
+          echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-unset}"
+          echo "ANDROID_HOME=${ANDROID_HOME:-unset}"
+          test -n "${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}" || { echo "no Android SDK on this runner"; exit 1; }
 
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
 
-      - name: Build every module that has an Android side
-        run: |
-          set -euo pipefail
-          modules=$(find modules -mindepth 2 -maxdepth 2 -type d -name android -printf '%h\n' | sort)
-          if [ -z "$modules" ]; then
-            echo "No module has an android/ directory yet."
-            exit 0
-          fi
-          for module in $modules; do
-            echo "::group::$module"
-            (cd "$module" && flutter pub get && flutter build apk --debug)
-            test -f "$module/build/app/outputs/flutter-apk/app-debug.apk"
-            echo "built $module"
-            echo "::endgroup::"
-          done
-
-      - name: The Kotlin that was compiled is in the APK
-        run: |
-          set -euo pipefail
-          for module in $(find modules -mindepth 2 -maxdepth 2 -type d -name android -printf '%h\n' | sort); do
-            apk="$module/build/app/outputs/flutter-apk/app-debug.apk"
-            echo "checking $apk"
-            unzip -l "$apk" | grep -q 'classes.*\.dex' || { echo "no dex in $apk"; exit 1; }
-          done
+      - name: Compile every native module
+        run: bash tool/native_build.sh
