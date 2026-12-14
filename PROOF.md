@@ -17,6 +17,7 @@ CI regenerates this file on every push and fails when the committed copy differs
 | modules/lifecycle | 4 | 3 | 16 | clean | clean | yes |
 | modules/lists | 5 | 2 | 9 | clean | clean | yes |
 | modules/native_channel | 4 | 2 | 11 | clean | clean | yes |
+| modules/native_java | 3 | 2 | 9 | clean | clean | yes |
 | modules/offline | 7 | 3 | 11 | clean | clean | yes |
 | modules/patterns | 6 | 2 | 12 | clean | clean | yes |
 | modules/security | 7 | 4 | 21 | clean | clean | yes |

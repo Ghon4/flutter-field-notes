@@ -1,0 +1,15 @@
+name: native_java
+description: One Java Android module doing a job Flutter does badly, behind a typed Dart API.
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ">=4.0.0 <7.0.0"
