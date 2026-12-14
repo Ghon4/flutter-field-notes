@@ -16,20 +16,20 @@ Five modules are built. Every other row says not built, because that is what it 
 
 | Module | The question it answers | State | Evidence |
 | --- | --- | --- | --- |
-| [`modules/state_management`](modules/state_management/README.md) | One feature in BLoC, Riverpod and GetX, one shared suite above them | built | [PROOF.md](PROOF.md) row: 9 dart files, 4 test files, 12 tests, analyze clean, format clean, tests pass |
+| [`modules/state_management`](modules/state_management/README.md) | One feature in BLoC, Riverpod and GetX, one shared suite above them | built | [green run](https://github.com/Ghon4/flutter-field-notes/actions/runs/49305905616), and the [PROOF.md](PROOF.md) row it generated: 9 dart files, 4 test files, 12 tests, analyze clean, format clean, tests pass |
 | `modules/patterns` | Where each pattern earns its place, one file and one test each | not built | none |
 | `modules/failure` | One failure model from HTTP, database and platform errors to a sentence a user can read | not built | none |
 | `modules/wiring` | get_it, providers and plain constructors, and which makes fakes free | not built | none |
 | `modules/dart_lab` | Isolates, streams, sealed classes, records, each with the failure it prevents | not built | none |
-| [`modules/offline`](modules/offline/README.md) | An outbox with idempotency keys against a server that dies mid-flight | built | [PROOF.md](PROOF.md) row: 7 dart files, 3 test files, 11 tests, analyze clean, format clean, tests pass |
-| [`modules/auth`](modules/auth/README.md) | Refresh rotation, single-flight refresh, one retry on 401, logout when refresh fails | built | [PROOF.md](PROOF.md) row: 6 dart files, 2 test files, 10 tests, analyze clean, format clean, tests pass |
+| [`modules/offline`](modules/offline/README.md) | An outbox with idempotency keys against a server that dies mid-flight | built | [green run](https://github.com/Ghon4/flutter-field-notes/actions/runs/49336940237), and the [PROOF.md](PROOF.md) row it generated: 7 dart files, 3 test files, 11 tests, analyze clean, format clean, tests pass |
+| [`modules/auth`](modules/auth/README.md) | Refresh rotation, single-flight refresh, one retry on 401, logout when refresh fails | built | [green run](https://github.com/Ghon4/flutter-field-notes/actions/runs/49337097276), and the [PROOF.md](PROOF.md) row it generated: 6 dart files, 2 test files, 10 tests, analyze clean, format clean, tests pass |
 | `modules/cache` | Memory, then disk with a TTL, then network, and refresh on reconnect | not built | none |
 | `modules/lists` | Cursor pagination with the frame timings measured, not claimed | not built | none |
 | `modules/lifecycle` | Background sync, a notification that routes, a cold start deep link | not built | none |
 | `modules/native_channel` | A Kotlin platform channel behind a typed Dart API, with a mocked handler | not built | none |
 | `modules/native_java` | One Java Android module doing a job Flutter does badly | not built | none |
-| [`modules/a11y_arabic`](modules/a11y_arabic/README.md) | RTL mirroring and Arabic numeral folding, asserted in a widget test | built | [PROOF.md](PROOF.md) row: 6 dart files, 3 test files, 16 tests, analyze clean, format clean, tests pass |
-| [`modules/security`](modules/security/README.md) | Certificate pinning and obfuscation, and the failure mode each one handles | built | [PROOF.md](PROOF.md) row: 7 dart files, 4 test files, 21 tests, analyze clean, format clean, tests pass |
+| [`modules/a11y_arabic`](modules/a11y_arabic/README.md) | RTL mirroring and Arabic numeral folding, asserted in a widget test | built | [green run](https://github.com/Ghon4/flutter-field-notes/actions/runs/49336793300), and the [PROOF.md](PROOF.md) row it generated: 6 dart files, 3 test files, 16 tests, analyze clean, format clean, tests pass |
+| [`modules/security`](modules/security/README.md) | Certificate pinning and obfuscation, and the failure mode each one handles | built | [green run](https://github.com/Ghon4/flutter-field-notes/actions/runs/49334342991), and the [PROOF.md](PROOF.md) row it generated: 7 dart files, 4 test files, 21 tests, analyze clean, format clean, tests pass |
 | `modules/ai_seam` | A typed client against a real API, including its refusal case | not built | none |
 
 When a row is built, its Evidence cell gets three things: the CI run that went green on it, the row in `PROOF.md` with the measured counts, and the module README that explains the decision.
