@@ -1,0 +1,32 @@
+name: proof
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Count modules
+        id: modules
+        run: echo "count=$(find . -name pubspec.yaml -not -path './tool/*' | wc -l | tr -d ' ')" >> "$GITHUB_OUTPUT"
+
+      - uses: subosito/flutter-action@v2
+        if: steps.modules.outputs.count != '0'
+        with:
+          channel: stable
+          cache: true
+
+      - name: Regenerate the proof table
+        run: bash tool/proof.sh --write
+
+      - name: The proof table has to match this commit
+        run: git diff --exit-code -- PROOF.md
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof
+          path: PROOF.md
